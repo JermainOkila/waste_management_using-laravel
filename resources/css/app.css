@@ -1,104 +1,157 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-/* ...existing code... */
-
-/* Global dark green theme */
+/* Global dark green and charcoal theme */
 :root {
     color-scheme: dark;
+    --color-ink: #e4eee7;
+    --color-muted: #9caf9f;
+    --color-panel: #0b1710;
+    --color-panel-raised: #102319;
+    --color-border: rgba(119, 168, 133, 0.2);
+    --color-accent: #4ade80;
 }
 
 body {
-    background-color: #07100b;
-    color: #e5e7eb;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 12% 0%, rgba(20, 83, 45, 0.24), transparent 38rem),
+        radial-gradient(ellipse at 95% 35%, rgba(22, 101, 52, 0.12), transparent 34rem),
+        #050907;
+    color: var(--color-ink);
 }
 
-/* Common Tailwind page and card backgrounds */
+::selection {
+    background: rgba(74, 222, 128, 0.28);
+    color: #f0fff4;
+}
+
+/* Page surfaces and cards */
+.bg-gray-900,
 .bg-gray-100,
 .bg-gray-50 {
-    background-color: #07100b !important;
+    background-color: transparent !important;
 }
 
 .bg-white {
-    background-color: #0e1b14 !important;
+    border: 1px solid var(--color-border);
+    background: linear-gradient(145deg, #0e1d14, #09130d) !important;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28), inset 0 1px rgba(255, 255, 255, 0.025);
+}
+
+header.bg-gray-800 {
+    border-bottom: 1px solid var(--color-border);
+    background: rgba(7, 15, 10, 0.88) !important;
+    backdrop-filter: blur(14px);
 }
 
 /* Text colors */
 .text-gray-900,
 .text-gray-800,
 .text-gray-700 {
-    color: #e5e7eb !important;
+    color: var(--color-ink) !important;
 }
 
 .text-gray-600,
 .text-gray-500,
 .text-gray-400 {
-    color: #a7b5ab !important;
+    color: var(--color-muted) !important;
 }
 
 /* Borders and separators */
 .border-gray-100,
 .border-gray-200,
-.border-gray-300 {
-    border-color: #243a2d !important;
-}
-
+.border-gray-300,
 .divide-gray-200 > :not([hidden]) ~ :not([hidden]) {
-    border-color: #243a2d !important;
+    border-color: var(--color-border) !important;
 }
 
 /* Links */
 a {
-    transition: color 150ms ease;
+    transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
 }
 
 a:not([class*="text-"]) {
-    color: #6ee7a0;
+    color: #86efac;
 }
 
 a:not([class*="text-"]):hover {
-    color: #a7f3c0;
+    color: #bbf7d0;
 }
 
 /* Form controls */
 input:not([type="checkbox"]):not([type="radio"]),
 select,
 textarea {
-    border-color: #365442;
-    background-color: #0a1510;
-    color: #e5e7eb;
+    border-color: #294635;
+    border-radius: 0.65rem;
+    background-color: #07110b;
+    color: var(--color-ink);
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
 }
 
 input::placeholder,
 textarea::placeholder {
-    color: #829387;
+    color: #728779;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-    border-color: #34d399 !important;
-    --tw-ring-color: #34d399 !important;
+    border-color: var(--color-accent) !important;
+    background-color: #0a1710;
+    --tw-ring-color: rgba(74, 222, 128, 0.35) !important;
+}
+
+/* Buttons */
+button.bg-emerald-700 {
+    border: 1px solid rgba(134, 239, 172, 0.22);
+    background: linear-gradient(135deg, #166534, #14532d) !important;
+    box-shadow: 0 8px 20px rgba(20, 83, 45, 0.24);
+    transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+button.bg-emerald-700:hover {
+    transform: translateY(-1px);
+    background: linear-gradient(135deg, #15803d, #166534) !important;
+    box-shadow: 0 10px 24px rgba(20, 83, 45, 0.34);
 }
 
 /* Tables */
 table {
-    color: #e5e7eb;
+    color: var(--color-ink);
 }
 
 th {
     color: #a7f3c0;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
 tr {
-    border-color: #243a2d !important;
+    border-color: var(--color-border) !important;
 }
 
-/* Subtle green-tinted shadows */
-.shadow,
-.shadow-sm,
-.shadow-md,
-.shadow-lg,
-.shadow-xl {
-    --tw-shadow-color: 0 10px 25px rgba(0, 0, 0, 0.25);
+tbody tr {
+    transition: background-color 150ms ease;
+}
+
+tbody tr:hover {
+    background-color: rgba(34, 84, 51, 0.16);
+}
+
+/* Clear, accessible keyboard focus */
+:focus-visible {
+    outline: 2px solid #4ade80;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
 }

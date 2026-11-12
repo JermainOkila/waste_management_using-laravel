@@ -5,8 +5,18 @@
             <div class="flex">
                 <!-- Logo -->
                 <div class="flex shrink-0 items-center">
-                    <a href="{{ route('dashboard') }}">
-                        <x-application-logo class="block h-9 w-auto fill-current text-emerald-400" />
+                    <a href="{{ route('dashboard') }}" class="group inline-flex items-center gap-3 rounded-lg">
+                        <span class="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-400/20 bg-emerald-500/10 text-emerald-300 shadow-inner shadow-emerald-400/5 transition group-hover:bg-emerald-500/15" aria-hidden="true">
+                            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20.2 4.5c-6.9-.5-12.4 1.7-14.5 6.1-1.2 2.5-.4 5.4 1.9 6.5 2.2 1.1 5 .1 6.3-2.2 1.1-1.8 1.2-4.1.6-6.1" />
+                                <path d="M3.5 21c2.3-4.8 5.7-7.8 10.4-9.5" />
+                                <path d="m16.8 15.1 1.1 2.1 2.3.3-1.7 1.6.4 2.3-2.1-1.1-2.1 1.1.4-2.3-1.7-1.6 2.3-.3 1.1-2.1Z" />
+                            </svg>
+                        </span>
+                        <span class="hidden sm:block">
+                            <span class="block text-sm font-semibold tracking-wide text-gray-100">Smart Waste</span>
+                            <span class="block text-[10px] uppercase tracking-[0.2em] text-emerald-400/80">Management</span>
+                        </span>
                     </a>
                 </div>
 
@@ -17,6 +27,9 @@
                         :active="request()->routeIs('dashboard')"
                         class="!text-gray-300 hover:!text-emerald-300 [&[aria-current=page]]:!border-emerald-400 [&[aria-current=page]]:!text-emerald-300"
                     >
+                        <svg class="mr-2 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z" />
+                        </svg>
                         {{ __('Dashboard') }}
                     </x-nav-link>
 
@@ -25,6 +38,9 @@
                         :active="request()->routeIs('feedback')"
                         class="!text-gray-300 hover:!text-emerald-300 [&[aria-current=page]]:!border-emerald-400 [&[aria-current=page]]:!text-emerald-300"
                     >
+                        <svg class="mr-2 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 10h10M7 14h6m-9 6 2.8-3H18a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v14Z" />
+                        </svg>
                         {{ __('Feedback') }}
                     </x-nav-link>
                 </div>

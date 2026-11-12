@@ -1,6 +1,12 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+        <h2 class="flex items-center gap-3 font-semibold text-xl text-gray-800 leading-tight">
+            <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-400/20 bg-emerald-500/10 text-emerald-300" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3v3m0 12v3M4.2 7.2l2.1 2.1m11.4 5.4 2.1 2.1M3 12h3m12 0h3M4.2 16.8l2.1-2.1m11.4-5.4 2.1-2.1" />
+                    <circle cx="12" cy="12" r="4" />
+                </svg>
+            </span>
             {{ __('Dashboard') }}
         </h2>
     </x-slot>
@@ -19,7 +25,13 @@
 
                 @if (!$activeRequest)
     {{-- STATE 1: No active request --}}
-    <h3 class="text-lg font-bold mb-4">Request a Pickup</h3>
+    <h3 class="mb-4 flex items-center gap-2 text-lg font-bold text-emerald-50">
+        <svg class="h-5 w-5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3c-4.5 5.1-7 8.2-7 11a7 7 0 0 0 14 0c0-2.8-2.5-5.9-7-11Z" />
+            <path d="M9 15a3 3 0 0 0 3 3" />
+        </svg>
+        Request a Pickup
+    </h3>
     @livewire('pickup-request-form')
     @elseif ($activeRequest->status === 'pending_payment')
     {{-- STATE 2: Awaiting payment --}}
